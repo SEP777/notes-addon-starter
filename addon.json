@@ -1,0 +1,9 @@
+{
+    "id": "lesezeichen",
+    "name": "Lesezeichen",
+    "description": "Links merken und wiederfinden – das Starter-Beispiel für eigene Addons.",
+    "version": "0.1.0",
+    "requires": "^1.1",
+    "permissions": ["notes.read"],
+    "per_user": true
+}
