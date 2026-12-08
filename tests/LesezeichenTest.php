@@ -10,6 +10,7 @@ use App\Mcp\Servers\NotesServer;
 use App\Models\Note;
 use App\Models\User;
 use App\Support\NoteTypes;
+use Illuminate\Validation\ValidationException;
 
 // Läuft mit `php artisan test` in Notes (Testsuite „Addons“).
 
@@ -96,6 +97,6 @@ it('exports the links and imports them into another account', function () {
 
     // A broken block stops the whole import.
     $data['addons']['lesezeichen'] = ['links' => [['url' => 'javascript:alert(1)']]];
-    expect(fn () => app(ImportNotes::class)->handle($other, $data))->toThrow(Illuminate\Validation\ValidationException::class);
+    expect(fn () => app(ImportNotes::class)->handle($other, $data))->toThrow(ValidationException::class);
     expect(Link::of($other)->count())->toBe(1);
 });
